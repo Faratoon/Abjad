@@ -315,6 +315,7 @@
             <label for="password">${t("login.password")}</label>
             <input id="password" name="password" type="password" autocomplete="current-password" placeholder="${t("login.passwordPlaceholder")}" ${selected ? "" : "disabled"}>
             <button class="btn btn-primary btn-block" type="submit" ${selected ? "" : "disabled"}>${t("login.submit")}</button>
+            ${selected && selected.pwh ? `<button type="button" class="link-btn" data-action="forgot-passphrase">${t("login.forgot")}</button>` : ""}
           </form>`}
           <p class="login-error" id="login-error" role="alert"></p>
           <p class="login-hint">${t("login.hint")}</p>
@@ -326,6 +327,7 @@
             <input name="password" type="password" autocomplete="current-password" placeholder="${t("auth.password")}" required>
             <button class="btn btn-primary btn-block" type="submit" data-mode="signin">${t("auth.signIn")}</button>
             <button class="btn btn-block" type="submit" data-mode="signup">${t("auth.signUp")}</button>
+            <button class="link-btn" type="button" data-action="reset-email">${t("auth.forgot")}</button>
           </form>
           <button class="btn btn-block" type="button" data-action="guest">${t("auth.guest")}</button>` : ""}
           ${window.AbjadAuth && window.AbjadAuth.checked && !authOnline ? `<p class="login-hint">${t("auth.offline")}</p>` : ""}
@@ -738,6 +740,39 @@
       location.hash = "#/login";
       return;
     }
+    if (action === "forgot-passphrase") {
+      const user = loginId && db.users[loginId];
+      if (!user) return;
+      if (!window.confirm(t("login.forgotConfirm", { name: user.name }))) return;
+      user.pwh = null;
+      saveState();
+      toast(t("login.forgotDone"));
+      renderLogin();
+      return;
+    }
+    if (action === "reset-email") {
+      if (!window.AbjadAuth || !window.AbjadAuth.online) return;
+      const emailEl = document.querySelector('[data-form="email"] input[name="email"]');
+      const email = (emailEl && emailEl.value ? emailEl.value : "").trim();
+      const error = document.getElementById("login-error");
+      if (!email || email.indexOf("@") < 1) {
+        if (error) error.textContent = t("auth.needEmail");
+        return;
+      }
+      if (error) { error.classList.remove("is-ok"); error.textContent = ""; }
+      window.AbjadAuth.recover(email).then(function () {
+        if (error) {
+          error.classList.add("is-ok");
+          error.textContent = t("auth.resetSent");
+        }
+      }).catch(function (err) {
+        if (error) {
+          error.classList.remove("is-ok");
+          error.textContent = (err && err.message) || t("auth.error");
+        }
+      });
+      return;
+    }
     if (action === "change-password") {
       const next = window.prompt(t("leader.passwordPrompt"));
       if (next === null) return;
@@ -1063,7 +1098,11 @@
   });
 
   window.addEventListener("abjad-auth-ready", function () {
-    if (!state && location.hash.indexOf("#/login") >= 0) renderLogin();
+    if (state || location.hash.indexOf("#/login") < 0) return;
+    const pass = document.getElementById("password");
+    const email = document.querySelector('[data-form="email"] input[name="email"]');
+    if ((pass && pass.value) || (email && email.value)) return;
+    renderLogin();
   });
 
   document.documentElement.lang = db.lang;

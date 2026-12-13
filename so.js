@@ -148,4 +148,9 @@ globalThis.I18N.so = {
   "leader.days": "{n} maalmood",
   "auth.offline": "Akoonada email-ka iyo guest-ka hadda ma shaqeeyaan. Profile passphrase-ku wali wuu shaqeeyaa qalabkan.",
   "login.noCrypto": "Browser-kan passphrase ma samayn karo. Isticmaal HTTPS/localhost iyo browser casri ah.",
+  "login.forgot": "Passphrase ma iloowday?",
+  "login.forgotConfirm": "Passphrase-ka {name} ma tirtiraa? Horumarka wuu sii jiraa, laakiin qof qalabkan hayaa mid cusub wuu dhigi karaa.",
+  "login.forgotDone": "Passphrase-ka waa la tirtiray. Mid cusub dhig.",
+  "auth.forgot": "Password ma iloowday?",
+  "auth.resetSent": "Email reset waa la diray. Sanduuqaaga email-ka eeg.",
 };

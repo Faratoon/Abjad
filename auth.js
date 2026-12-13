@@ -75,6 +75,11 @@
     return store(data);
   }
 
+  async function recover(email) {
+    await request("/auth/v1/recover", { method: "POST", body: { email } });
+    return true;
+  }
+
   async function signIn(email, password) {
     const data = await request("/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -119,7 +124,7 @@
   const api = {
     online: false,
     checked: false,
-    signUp, signIn, signInAnonymously, signOut, currentUser, session: () => session
+    signUp, signIn, signInAnonymously, recover, signOut, currentUser, session: () => session
   };
   globalThis.AbjadAuth = api;
 

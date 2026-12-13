@@ -149,7 +149,7 @@ Xarfaha waxay leeyihiin **qaabab** (isolated/initial/medial/final) iyo **tusaale
 - Logout: badhanka 🚪 ee header-ka.
 - Profile kastaa wuxuu leeyahay XP, streak, `done`, `days` iyo `camels` **gaar**.
 - Xogtu waa **local** (localStorage) — server ma jiro, marka passphrase-ku qalabkan ayuu ku xiran yahay.
-- Passphrase la iloobay: DevTools → Application → Local Storage → `abjad.v2` → `users` → tirtir `pwh`-ga profile-kaas (wuu ku weydiin doonaa mid cusub), ama `links.html` → reset (wax walba tirtiraya).
+- Passphrase la iloobay: login → dooro profile → **Passphrase ma iloowday?** → reset (horumarka wuu sii jiraa, passphrase cusub ayaad dhiganaysaa). Qof qalabka hayaa wuu reset-gareyn karaa — sidaas darteed ha gelin xog xasaasi ah.
 
 ### Email accounts (optional)
 
@@ -170,6 +170,7 @@ globalThis.ABJAD_AUTH = {
 
 - `anon` key waa public (ROW LEVEL SECURITY ayaa ilaalinaysa xogta); `service_role` key **waligaa** ha gelin frontend-ka.
 - Progress-ka (XP, geel) wali waa local; cloud sync wuxuu u baahan yahay table + RLS (stanza xigta haddii la rabo).
+- **Forgot password?** link-ku wuxuu isticmaalaa Supabase `POST /auth/v1/recover` — wuxuu shaqeeyaa kaliya marka project-ku nool yahay.
 - Signup-ka email confirmation wuxuu u baahan yahay SMTP (Supabase free tier ~2 email/hour).
 
 
@@ -346,7 +347,7 @@ Key: **`abjad.v2`** (qalab kasta oo profile ah):
 ## 11. PWA / Offline
 
 - `manifest.webmanifest` — name `ABJAD`, icons 192/512, standalone.
-- `sw.js` — cache `abjad-v9` (index, JS, CSS, font, icons, links, users).
+- `sw.js` — cache `abjad-v10` (index, JS, CSS, font, icons, links, users).
 - Offline waxay u baahan tahay **http://localhost** ama HTTPS; `file://` kuma shaqayso.
 - Markaad fayl beddesho:
   1. Beddel `CACHE` version (tusaale `abjad-v5`).
@@ -459,6 +460,7 @@ Layout: mobile-first, hero leh gees amber ah iyo dhibco yar; cards radius 24px; 
 ## 16. Wixii aan hadda ku jirin (roadmap)
 
 - Cloud sync (profiles-ka hadda waa local-only).
+- Cloud sync (XP/geel) marka Supabase la xiro.
 - Placement test iyo manhaj 10-level ah oo buuxa (halkan 7 cutub ayaa seed ah).
 - Speech recognition iyo pronunciation scoring.
 - Spaced repetition (SRS) oo rasmi ah.

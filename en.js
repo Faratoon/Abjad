@@ -148,4 +148,9 @@ globalThis.I18N.en = {
   "leader.days": "{n} days",
   "auth.offline": "Email and guest accounts are offline right now. Profile passphrases still work on this device.",
   "login.noCrypto": "This browser can't set up a passphrase. Use HTTPS/localhost in a modern browser.",
+  "login.forgot": "Forgot passphrase?",
+  "login.forgotConfirm": "Reset the passphrase for {name}? Progress stays, but anyone with this device can set a new one.",
+  "login.forgotDone": "Passphrase cleared. Set a new one.",
+  "auth.forgot": "Forgot password?",
+  "auth.resetSent": "Reset email sent. Check your inbox.",
 };
