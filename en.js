@@ -146,4 +146,6 @@ globalThis.I18N.en = {
   "leader.camelWon": "You earned a camel!",
   "leader.minutes": "{n} min",
   "leader.days": "{n} days",
+  "auth.offline": "Email and guest accounts are offline right now. Profile passphrases still work on this device.",
+  "login.noCrypto": "This browser can't set up a passphrase. Use HTTPS/localhost in a modern browser.",
 };

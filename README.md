@@ -153,7 +153,7 @@ Xarfaha waxay leeyihiin **qaabab** (isolated/initial/medial/final) iyo **tusaale
 
 ### Email accounts (optional)
 
-Login-ka email-ka wuxuu shaqeeyaa kaliya marka `auth-config.js` la buuxiyo; haddii kale qaybta email-ka waa qarsoon dahay oo profile-passphrase ayaa kaliya shaqeeya.
+Login-ka email-ka wuxuu shaqeeyaa kaliya marka `auth-config.js` uu ku xiran yahay project Supabase **nool**. Hadda project-ka ku qoran (`wyzwvnjxxecyzmydtpia`) DNS ma leh — marka email/guest waa la qariyaa oo profile-passphrase ayaa kaliya shaqeeya. Samee project cusub oo URL/key cusub geli; reload kadib qaybta email-ka way soo baxaysaa.
 
 1. Samee project bilaash ah [supabase.com](https://supabase.com) → **Authentication → Providers → Email** (daar).
 2. **Authentication → URL Configuration**:
@@ -346,7 +346,7 @@ Key: **`abjad.v2`** (qalab kasta oo profile ah):
 ## 11. PWA / Offline
 
 - `manifest.webmanifest` — name `ABJAD`, icons 192/512, standalone.
-- `sw.js` — cache `abjad-v6` (index, JS, CSS, font, icons, links, users).
+- `sw.js` — cache `abjad-v9` (index, JS, CSS, font, icons, links, users).
 - Offline waxay u baahan tahay **http://localhost** ama HTTPS; `file://` kuma shaqayso.
 - Markaad fayl beddesho:
   1. Beddel `CACHE` version (tusaale `abjad-v5`).
@@ -450,6 +450,8 @@ Layout: mobile-first, hero leh gees amber ah iyo dhibco yar; cards radius 24px; 
 | Passphrase la iloobay | DevTools → `abjad.v2` → `users` → tirtir `pwh`-ga, ama hub reset |
 | Geel ma soo baxo | Hubi 7 maalmood × 600s; daqiiqadaha waxaa la tiriyaa `#/learn`/`#/lesson` oo tab visible |
 | Leaderboard 0/7 | Daqiiqadaha maanta wali kama gaarin 10; profile-ka saxda ah geli |
+| Email/guest ma muuqdaan | Supabase project URL ma shaqaynayso (NXDOMAIN); project cusub samee oo `auth-config.js` beddel |
+| Email signup error | Email confirmation ON ama SMTP ma jiro; Supabase dashboard → Auth → Providers/SMTP |
 | Font Carabi qaldan | `fonts/` folder waa in uu la socdaa; hard reload |
 
 ---

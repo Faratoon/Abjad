@@ -285,6 +285,7 @@
     document.title = "ABJAD — " + t("login.title");
     const ids = Object.keys(db.users).filter((id) => !db.users[id].account);
     const selected = loginId && db.users[loginId] && !db.users[loginId].account ? db.users[loginId] : null;
+    const authOnline = !!(window.AbjadAuth && window.AbjadAuth.online);
     app.innerHTML = authHeader() + `
       <main class="auth-wrap">
         <div class="auth-card card">
@@ -317,7 +318,7 @@
           </form>`}
           <p class="login-error" id="login-error" role="alert"></p>
           <p class="login-hint">${t("login.hint")}</p>
-          ${window.AbjadAuth ? `
+          ${authOnline ? `
           <hr class="auth-sep">
           <p class="field-label">${t("auth.title")}</p>
           <form class="login-form" data-form="email">
@@ -327,6 +328,7 @@
             <button class="btn btn-block" type="submit" data-mode="signup">${t("auth.signUp")}</button>
           </form>
           <button class="btn btn-block" type="button" data-action="guest">${t("auth.guest")}</button>` : ""}
+          ${window.AbjadAuth && window.AbjadAuth.checked && !authOnline ? `<p class="login-hint">${t("auth.offline")}</p>` : ""}
           <a class="back-link" href="#/">← ${t("login.back")}</a>
         </div>
       </main>`;
@@ -927,6 +929,10 @@
     const input = form.querySelector('input[name="password"]');
     const pass = (input && input.value ? input.value : "").trim();
     const submit = form.querySelector('button[type="submit"]');
+    if (!Pass.supported) {
+      if (error) error.textContent = t("login.noCrypto");
+      return;
+    }
 
     if (!user.pwh) {
       const confirmField = form.querySelector('input[name="confirm"]');
@@ -1054,6 +1060,10 @@
   window.addEventListener("hashchange", function () {
     session = null;
     route();
+  });
+
+  window.addEventListener("abjad-auth-ready", function () {
+    if (!state && location.hash.indexOf("#/login") >= 0) renderLogin();
   });
 
   document.documentElement.lang = db.lang;

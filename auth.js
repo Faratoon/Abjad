@@ -116,5 +116,30 @@
     }
   }
 
-  globalThis.AbjadAuth = { signUp, signIn, signInAnonymously, signOut, currentUser, session: () => session };
+  const api = {
+    online: false,
+    checked: false,
+    signUp, signIn, signInAnonymously, signOut, currentUser, session: () => session
+  };
+  globalThis.AbjadAuth = api;
+
+  (async function probe() {
+    let timer = null;
+    try {
+      const ctrl = new AbortController();
+      timer = setTimeout(function () { ctrl.abort(); }, 5000);
+      const res = await fetch(BASE + "/auth/v1/settings", {
+        headers: { apikey: KEY_ },
+        signal: ctrl.signal
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      api.online = true;
+    } catch (err) {
+      api.online = false;
+    } finally {
+      if (timer) clearTimeout(timer);
+      api.checked = true;
+      try { window.dispatchEvent(new Event("abjad-auth-ready")); } catch (err) { /* non-browser */ }
+    }
+  })();
 })();

@@ -41,5 +41,6 @@
     return diff === 0;
   }
 
-  globalThis.AbjadPass = { make, check, valid, min: MIN, iter: ITER };
+  const supported = !!(globalThis.crypto && globalThis.crypto.subtle && globalThis.crypto.subtle.deriveBits && globalThis.crypto.getRandomValues);
+  globalThis.AbjadPass = { make, check, valid, supported, min: MIN, iter: ITER };
 })();

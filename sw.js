@@ -1,4 +1,4 @@
-const CACHE = "abjad-v8";
+const CACHE = "abjad-v9";
 const ASSETS = [
   "./",
   "index.html",

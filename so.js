@@ -146,4 +146,6 @@ globalThis.I18N.so = {
   "leader.camelWon": "Waxaad heshay neef geel!",
   "leader.minutes": "{n} daqiiqo",
   "leader.days": "{n} maalmood",
+  "auth.offline": "Akoonada email-ka iyo guest-ka hadda ma shaqeeyaan. Profile passphrase-ku wali wuu shaqeeyaa qalabkan.",
+  "login.noCrypto": "Browser-kan passphrase ma samayn karo. Isticmaal HTTPS/localhost iyo browser casri ah.",
 };
