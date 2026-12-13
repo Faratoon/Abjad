@@ -460,7 +460,6 @@ Layout: mobile-first, hero leh gees amber ah iyo dhibco yar; cards radius 24px; 
 ## 16. Wixii aan hadda ku jirin (roadmap)
 
 - Cloud sync (profiles-ka hadda waa local-only).
-- Cloud sync (XP/geel) marka Supabase la xiro.
 - Placement test iyo manhaj 10-level ah oo buuxa (halkan 7 cutub ayaa seed ah).
 - Speech recognition iyo pronunciation scoring.
 - Spaced repetition (SRS) oo rasmi ah.
